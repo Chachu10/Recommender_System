@@ -1,0 +1,9 @@
+Metric,Matrix Factorization,Hybrid,Improvement
+RMSE,1.0,0.9,-10.0%
+MAE,0.8,0.7,-12.5%
+MSE,1.0,0.81,-19.0%
+Precision@20,0.6,0.7,16.7%
+Recall@20,0.4,0.5,25.0%
+F1-Score,0.48,0.58,20.8%
+Inference Time (s),0.1,0.15,50.0%
+Model Size (KB),1.0,2.0,100.0%

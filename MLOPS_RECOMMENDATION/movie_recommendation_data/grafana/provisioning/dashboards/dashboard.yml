@@ -1,0 +1,12 @@
+apiVersion: 1
+
+providers:
+  - name: "Recommendation Telemetry"
+    orgId: 1
+    folder: "MLIP"
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards
+      updateIntervalSeconds: 60

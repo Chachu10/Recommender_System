@@ -1,0 +1,21 @@
+{
+  "user_count": 63216,
+  "movie_count": 11615,
+  "event_count": 92216,
+  "avg_rating": 3.7690721649484535,
+  "rating_distribution": {
+    "4": 244,
+    "3": 148,
+    "5": 74,
+    "2": 19
+  },
+  "event_type_distribution": {
+    "watch": 91731,
+    "rating": 485
+  },
+  "timestamp_range": [
+    "2025-11-19T14:38:13+00:00",
+    "2025-11-19T15:48:07+00:00"
+  ],
+  "data_quality_score": 0.9999978311789711
+}

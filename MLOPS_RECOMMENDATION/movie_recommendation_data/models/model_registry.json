@@ -1,0 +1,276 @@
+{
+  "models": [
+    {
+      "model_id": "20251113-003723-e1682c4-dirty",
+      "created_at": "2025-11-13T00:37:44.621889+00:00",
+      "git_sha": "e1682c4a1750a1fee2f4225ff86e93c37d1d0d01",
+      "processed_path": "movie_recommendation_data/data/processed/run_20251113-003723",
+      "model_path": "/Users/somilvinod/Documents/2025 Fall/ML Prod/TEAM PROJECT/group-project-f25-deploy-hard/movie_recommendation_data/models/releases/20251113-003723-e1682c4-dirty/matrix_factorization_model.pkl",
+      "metrics_path": "/Users/somilvinod/Documents/2025 Fall/ML Prod/TEAM PROJECT/group-project-f25-deploy-hard/movie_recommendation_data/models/releases/20251113-003723-e1682c4-dirty/eval_20251113-003742.json",
+      "metrics": {
+        "model_name": "Test Set",
+        "mse": 2.3821989528795813,
+        "mae": 1.3141361256544504,
+        "rmse": 1.5434373822347252,
+        "mape": 35.18324607329844,
+        "precision_at_10": 0.3,
+        "recall_at_10": 0.3,
+        "ndcg_at_10": 0.3
+      },
+      "drift": {
+        "has_drift": false,
+        "drift_score": 0.0,
+        "recommendation": "proceed"
+      },
+      "status": "archived",
+      "notes": null,
+      "auto_promoted": false,
+      "promoted_at": "2025-11-13T00:39:08.635274+00:00"
+    },
+    {
+      "model_id": "20251118-231410-3f9eedf-dirty",
+      "created_at": "2025-11-18T23:16:04.589728+00:00",
+      "git_sha": "3f9eedf8ad49c29457dc4181672dcc03ab1286c7",
+      "processed_path": "movie_recommendation_data/data/processed/run_20251118-231410",
+      "model_path": "/home/svinod/group-project-f25-deploy-hard/movie_recommendation_data/models/releases/20251118-231410-3f9eedf-dirty/matrix_factorization_model.pkl",
+      "metrics_path": "/home/svinod/group-project-f25-deploy-hard/movie_recommendation_data/models/releases/20251118-231410-3f9eedf-dirty/eval_20251118-231547_f3e90735.json",
+      "metrics": {
+        "model_name": "Test Set",
+        "mse": 2.642172523961661,
+        "mae": 1.3913738019169328,
+        "rmse": 1.6254760914764823,
+        "mape": 36.35516506922257,
+        "precision_at_10": 0.05,
+        "recall_at_10": 0.05,
+        "ndcg_at_10": 0.1
+      },
+      "drift": {
+        "has_drift": false,
+        "drift_score": 0.0,
+        "recommendation": "proceed"
+      },
+      "status": "candidate",
+      "notes": null,
+      "auto_promoted": false,
+      "promoted_at": null,
+      "training_window": {
+        "lookback_days": 1,
+        "window_start": "2025-11-10T18:05:13+00:00",
+        "window_end": "2025-11-10T18:19:30+00:00",
+        "events_kept": 1021394,
+        "events_dropped": 0,
+        "cutoff_timestamp": "2025-11-09T18:19:30+00:00"
+      }
+    },
+    {
+      "model_id": "20251118-232722-5c7bbc6",
+      "created_at": "2025-11-18T23:29:30.810896+00:00",
+      "git_sha": "5c7bbc64b826566d489a44a7444d7c56a9a5f9a8",
+      "processed_path": "movie_recommendation_data/data/processed/run_20251118-232722",
+      "model_path": "/home/svinod/group-project-f25-deploy-hard/movie_recommendation_data/models/releases/20251118-232722-5c7bbc6/matrix_factorization_model.pkl",
+      "metrics_path": "/home/svinod/group-project-f25-deploy-hard/movie_recommendation_data/models/releases/20251118-232722-5c7bbc6/eval_20251118-232910_5a8b1d65.json",
+      "metrics": {
+        "model_name": "Test Set",
+        "mse": 2.642172523961661,
+        "mae": 1.3913738019169328,
+        "rmse": 1.6254760914764823,
+        "mape": 36.35516506922257,
+        "precision_at_10": 0.05,
+        "recall_at_10": 0.05,
+        "ndcg_at_10": 0.1
+      },
+      "drift": {
+        "has_drift": true,
+        "drift_score": 0.16666666666666666,
+        "recommendation": "warning"
+      },
+      "status": "archived",
+      "notes": null,
+      "auto_promoted": false,
+      "promoted_at": "2025-11-18T23:31:31.286285+00:00",
+      "training_window": {
+        "lookback_days": 1,
+        "window_start": "2025-11-10T18:05:13+00:00",
+        "window_end": "2025-11-10T18:19:30+00:00",
+        "events_kept": 1021394,
+        "events_dropped": 0,
+        "cutoff_timestamp": "2025-11-09T18:19:30+00:00"
+      }
+    },
+    {
+      "model_id": "20251119-051359",
+      "created_at": "2025-11-19T05:26:29.099343+00:00",
+      "git_sha": "unknown",
+      "processed_path": "movie_recommendation_data/data/processed/run_20251119-051359",
+      "model_path": "/app/movie_recommendation_data/models/releases/20251119-051359/matrix_factorization_model.pkl",
+      "metrics_path": "/app/movie_recommendation_data/models/releases/20251119-051359/eval_20251119-052511_7289d05a.json",
+      "metrics": {
+        "model_name": "Test Set",
+        "mse": 2.6530612244897958,
+        "mae": 1.3910204081632653,
+        "rmse": 1.6288220358559113,
+        "mape": 36.12380952380953,
+        "precision_at_10": 0.1,
+        "recall_at_10": 0.1,
+        "ndcg_at_10": 0.1
+      },
+      "drift": {
+        "has_drift": true,
+        "drift_score": 0.9447566898463992,
+        "recommendation": "error"
+      },
+      "status": "archived",
+      "notes": null,
+      "auto_promoted": false,
+      "promoted_at": "2025-11-19T05:29:48.903797+00:00",
+      "training_window": {
+        "lookback_days": 0.2,
+        "window_start": "2025-11-10T18:05:13+00:00",
+        "window_end": "2025-11-10T22:51:18+00:00",
+        "events_kept": 4068168,
+        "events_dropped": 0,
+        "cutoff_timestamp": "2025-11-10T18:03:18+00:00"
+      }
+    },
+    {
+      "model_id": "20251119-065909",
+      "created_at": "2025-11-19T07:01:23.531243+00:00",
+      "git_sha": "unknown",
+      "processed_path": "movie_recommendation_data/data/processed/run_20251119-065909",
+      "model_path": "/app/movie_recommendation_data/models/releases/20251119-065909/matrix_factorization_model.pkl",
+      "metrics_path": "/app/movie_recommendation_data/models/releases/20251119-065909/eval_20251119-070111_f09e7542.json",
+      "metrics": {
+        "model_name": "Test Set",
+        "mse": 2.470967741935484,
+        "mae": 1.3406451612903225,
+        "rmse": 1.5719312141234056,
+        "mape": 35.59569892473118,
+        "precision_at_10": 0.1,
+        "recall_at_10": 0.1,
+        "ndcg_at_10": 0.1
+      },
+      "drift": {
+        "has_drift": true,
+        "drift_score": 0.2656092205243951,
+        "recommendation": "warning"
+      },
+      "status": "candidate",
+      "notes": null,
+      "auto_promoted": true,
+      "promoted_at": null,
+      "training_window": {
+        "lookback_days": 0.2,
+        "window_start": "2025-11-11T03:13:49+00:00",
+        "window_end": "2025-11-11T03:29:04+00:00",
+        "events_kept": 563799,
+        "events_dropped": 3576911,
+        "cutoff_timestamp": "2025-11-10T22:41:04+00:00"
+      }
+    },
+    {
+      "model_id": "20251119-075838",
+      "created_at": "2025-11-19T08:00:51.655186+00:00",
+      "git_sha": "unknown",
+      "processed_path": "movie_recommendation_data/data/processed/run_20251119-075838",
+      "model_path": "/app/movie_recommendation_data/models/releases/20251119-075838/matrix_factorization_model.pkl",
+      "metrics_path": "/app/movie_recommendation_data/models/releases/20251119-075838/eval_20251119-080040_01aea318.json",
+      "metrics": {
+        "model_name": "Test Set",
+        "mse": 2.4615384615384617,
+        "mae": 1.3342175066312998,
+        "rmse": 1.5689290811054724,
+        "mape": 35.44650751547303,
+        "precision_at_10": 0.2,
+        "recall_at_10": 0.2,
+        "ndcg_at_10": 0.2
+      },
+      "drift": {
+        "has_drift": true,
+        "drift_score": 0.26745218737946314,
+        "recommendation": "warning"
+      },
+      "status": "candidate",
+      "notes": null,
+      "auto_promoted": true,
+      "promoted_at": null,
+      "training_window": {
+        "lookback_days": 0.2,
+        "window_start": "2025-11-11T03:13:49+00:00",
+        "window_end": "2025-11-11T03:28:45+00:00",
+        "events_kept": 548971,
+        "events_dropped": 3576911,
+        "cutoff_timestamp": "2025-11-10T22:40:45+00:00"
+      }
+    },
+    {
+      "model_id": "20251119-155723",
+      "created_at": "2025-11-19T15:58:15.879462+00:00",
+      "git_sha": "unknown",
+      "processed_path": "app/data/processed/run_20251119-155723",
+      "model_path": "/app/models/releases/20251119-155723/matrix_factorization_model.pkl",
+      "metrics_path": "/app/models/releases/20251119-155723/eval_20251119-155814_d949a868.json",
+      "metrics": {
+        "model_name": "Test Set",
+        "mse": 2.2268041237113403,
+        "mae": 1.2371134020618557,
+        "rmse": 1.4922480101214208,
+        "mape": 32.64604810996563,
+        "precision_at_10": 0.1,
+        "recall_at_10": 0.1,
+        "ndcg_at_10": 0.1
+      },
+      "drift": {
+        "has_drift": false,
+        "drift_score": 0.0,
+        "recommendation": "proceed"
+      },
+      "status": "candidate",
+      "notes": null,
+      "auto_promoted": true,
+      "promoted_at": null,
+      "training_window": {
+        "lookback_days": 0.2,
+        "window_start": "2025-11-19T14:38:13+00:00",
+        "window_end": "2025-11-19T15:48:07+00:00",
+        "events_kept": 92216,
+        "events_dropped": 2912869,
+        "cutoff_timestamp": "2025-11-19T11:00:07+00:00"
+      }
+    },
+    {
+      "model_id": "20251119-172801",
+      "created_at": "2025-11-19T17:33:16.884180+00:00",
+      "git_sha": "unknown",
+      "processed_path": "app/data/processed/run_20251119-172801",
+      "model_path": "/app/models/releases/20251119-172801/matrix_factorization_model.pkl",
+      "metrics_path": "/app/models/releases/20251119-172801/eval_20251119-173312_9f2d59a6.json",
+      "metrics": {
+        "model_name": "Test Set",
+        "mse": 2.164285714285714,
+        "mae": 1.207142857142857,
+        "rmse": 1.4711511527663343,
+        "mape": 30.999999999999993,
+        "precision_at_10": 0.3,
+        "recall_at_10": 0.3,
+        "ndcg_at_10": 0.3
+      },
+      "drift": {
+        "has_drift": true,
+        "drift_score": 0.19102623858835135,
+        "recommendation": "warning"
+      },
+      "status": "candidate",
+      "notes": null,
+      "auto_promoted": true,
+      "promoted_at": null,
+      "training_window": {
+        "lookback_days": 0.2,
+        "window_start": "2025-11-19T14:38:13+00:00",
+        "window_end": "2025-11-19T17:19:06+00:00",
+        "events_kept": 130434,
+        "events_dropped": 2912869,
+        "cutoff_timestamp": "2025-11-19T12:31:06+00:00"
+      }
+    }
+  ]
+}

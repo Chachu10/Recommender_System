@@ -1,0 +1,69 @@
+groups:
+  - name: recommendation-telemetry.rules
+    rules:
+      # ==========================
+      # AVAILABILITY ALERTS
+      # ==========================
+      - alert: RecommendationAvailabilityWarning
+        expr: 100 * sum(rate(telemetry_recommendation_status_total{status_class="2xx"}[5m]))
+                / sum(rate(telemetry_recommendation_status_total[5m])) < 99
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Recommendation availability below 99% (5m window)"
+          description: "Availability is {{ $value | printf \"%.2f\" }}% over the last 5 minutes."
+
+      - alert: RecommendationAvailabilityCritical
+        expr: 100 * sum(rate(telemetry_recommendation_status_total{status_class="2xx"}[5m]))
+                / sum(rate(telemetry_recommendation_status_total[5m])) < 95
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Recommendation availability below 95% (5m window)"
+          description: "Availability is {{ $value | printf \"%.2f\" }}% over the last 5 minutes."
+
+      # ==========================
+      # DATA DRIFT ALERTS
+      # ==========================
+      # Overall drift score is a continuous number in [0, 1]
+      - alert: DataDriftWarning
+        expr: telemetry_drift_overall_score > 0.2
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Data drift warning (overall score > 0.2)"
+          description: "Current drift score is {{ $value | printf \"%.3f\" }}. Drift is elevated vs baseline."
+
+      - alert: DataDriftCritical
+        expr: telemetry_drift_overall_score > 0.4
+        for: 15m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Data drift critical (overall score > 0.4)"
+          description: "Current drift score is {{ $value | printf \"%.3f\" }}. Consider pausing auto-promote / retrain."
+
+      # Or: use your discrete recommendation code (0=proceed,1=warning,2=error)
+      - alert: DataDriftRecommendsError
+        expr: telemetry_drift_recommendation_code == 2
+        for: 10m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Drift detector recommends ERROR"
+          description: "Drift recommendation code is {{ $value }} (2=error). Check drift reports and telemetry."
+
+      # ==========================
+      # DATA QUALITY ALERT
+      # ==========================
+      - alert: DataQualityDegraded
+        expr: telemetry_drift_data_quality_score < 0.7
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Telemetry data quality degraded (score < 0.7)"
+          description: "Data quality score is {{ $value | printf \"%.3f\" }}. Check missing IDs, invalid ratings, duplicates."

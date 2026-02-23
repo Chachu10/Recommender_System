@@ -1,0 +1,28 @@
+# Dockerfile.monitor
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install system deps (SSH client for Kafka tunnel)
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    openssh-client \
+    ca-certificates \
+ && rm -rf /var/lib/apt/lists/*
+
+# Install Python deps (must include pandas, numpy, kafka-python, prometheus_client)
+COPY requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy ONLY telemetry code, not the whole repo
+COPY telemetry /app/telemetry
+
+# (Optional) create dirs; they’ll be overlaid by volumes at runtime anyway
+RUN mkdir -p /app/data/telemetry /app/reports
+
+ENV PYTHONUNBUFFERED=1
+
+# Prometheus metrics port
+EXPOSE 9100
+
+# Run telemetry monitor
+CMD ["python", "telemetry/monitor.py"]

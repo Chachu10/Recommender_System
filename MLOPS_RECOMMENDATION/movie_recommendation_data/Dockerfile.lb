@@ -1,0 +1,22 @@
+# Dockerfile for Load Balancer
+FROM python:3.11-slim
+WORKDIR /app
+
+# Install wget for healthchecks and basic debugging
+RUN apt-get update && apt-get install -y wget curl && rm -rf /var/lib/apt/lists/*
+
+# Install Python dependencies for load balancer
+RUN pip install --no-cache-dir flask requests prometheus_client
+
+# Copy load balancer code
+COPY load_balancer.py .
+
+# Expose load balancer port
+EXPOSE 8082
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=10s --start-period=10s --retries=3 \
+    CMD wget --spider -q http://localhost:8082/health || exit 1
+
+# Run load balancer
+CMD ["python", "load_balancer.py", "--host", "0.0.0.0", "--port", "8082"]

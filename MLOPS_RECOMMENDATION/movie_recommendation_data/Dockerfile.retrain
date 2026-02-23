@@ -1,0 +1,25 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y gcc openssh-client curl && rm -rf /var/lib/apt/lists/*
+
+# Copy entire repo (build context is repo root)
+COPY pipeline /app/pipeline
+COPY models/registry.py /app/models/registry.py
+COPY models/__init__.py /app/models/__init__.py
+COPY retrain/run_retrain.py /app/retrain/run_retrain.py
+COPY scripts/run_retrain_container.sh /app/scripts/run_retrain_container.sh
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Ensure entrypoint script is executable
+RUN chmod +x scripts/run_retrain_container.sh
+
+# Default knobs (can override at runtime)
+ENV LOOKBACK_DAYS=1 \
+    COLLECT_DURATION_HOURS=0.05 \
+    SKIP_COLLECTION=0 \
+    RETRAIN_LOG_DIR=/app/logs/retrain
+
+ENTRYPOINT ["scripts/run_retrain_container.sh"]

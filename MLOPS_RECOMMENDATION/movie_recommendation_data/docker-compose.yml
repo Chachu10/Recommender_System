@@ -1,0 +1,173 @@
+services:
+  # Load Balancer
+  load-balancer:
+    build:
+      context: .
+      dockerfile: Dockerfile.lb
+    container_name: recommendation-lb
+    ports:
+      - "8082:8082"
+    environment:
+      - LB_HOST=0.0.0.0
+      - LB_PORT=8082
+      - BACKENDS=http://backend-v1:8082,http://backend-v2:8082
+      # A/B Testing Configuration
+      - AB_TEST_ENABLED=true
+      - AB_TEST_SPLIT=${AB_TEST_SPLIT:-0.5}
+      - AB_GROUP_A_TAG=${AB_GROUP_A_TAG:-control}
+      - AB_GROUP_B_TAG=${AB_GROUP_B_TAG:-treatment}
+    depends_on:
+      - backend-v1
+      - backend-v2
+    networks:
+      - recommendation-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget --spider -q http://127.0.0.1:8082/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+
+  # Backend Version 1 (Control Group) - Uses current model from registry
+  backend-v1:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: recommendation-backend-v1
+    expose:
+      - "8082"
+    environment:
+      - MODEL=mf  # Model type (hybrid or mf)
+      - MODELS_DIR=/app/models
+      # MODEL_VERSION can be set to specific version ID for A/B testing
+      # Leave unset to use current_model.txt (default)
+      - HOST=0.0.0.0
+      - PORT=8082
+    volumes:
+      - ./models:/app/models:ro
+      - ./data/collected:/app/data/collected:ro
+    networks:
+      - recommendation-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8082/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Backend Version 2 (Treatment Group - for A/B testing) - Uses different model version
+  backend-v2:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: recommendation-backend-v2
+    expose:
+      - "8082"
+    environment:
+      - MODEL=mf  # Model type (hybrid or mf)
+      - MODELS_DIR=/app/models
+      # Set MODEL_VERSION to a specific version ID to compare different versions
+      # Example: MODEL_VERSION=20251113-abc1234 (use actual model_id from registry)
+      # Leave unset to use current_model.txt (same as v1)
+      - HOST=0.0.0.0
+      - PORT=8082
+    volumes:
+      - ./models:/app/models:ro
+      - ./data/collected:/app/data/collected:ro
+    networks:
+      - recommendation-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8082/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # 🔹 Prometheus Monitoring Service
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./telemetry.rules.yml:/etc/prometheus/telemetry.rules.yml:ro
+    ports:
+      - "9090:9090"
+    networks:
+      - recommendation-net
+    restart: unless-stopped
+
+  # 🔹 Model Quality Monitoring Service
+  telemetry:
+    build:
+      context: .
+      dockerfile: Dockerfile.monitor
+    container_name: recommendation-telemetry
+    environment:
+      - TELEMETRY_METRICS_PORT=9100
+      - AB_TEST_ENABLED=true
+      - AB_TEST_SPLIT=0.5
+      - AB_GROUP_A_TAG=control
+      - AB_GROUP_B_TAG=treatment
+      - MODELS_DIR=/app/models
+    volumes:
+      # SSH key into the container
+      - ~/.ssh/id_rsa:/root/.ssh/id_rsa:ro
+
+      # Telemetry data + reports (optional but recommended to persist)
+      - ./config.json:/app/config.json:ro
+      - ./data/telemetry:/app/data/telemetry
+      - ./reports:/app/reports
+      - ./models:/app/models:ro
+    networks:
+      - recommendation-net
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: grafana
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    volumes:
+      - grafana-storage:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning
+      - ./grafana/dashboards:/var/lib/grafana/dashboards
+    depends_on:
+      - prometheus
+    networks:
+      - recommendation-net
+    restart: unless-stopped
+  retrainer:
+    build:
+      context: .
+      dockerfile: Dockerfile.retrain
+    container_name: recommendation-retrainer
+    environment:
+      - LOOKBACK_DAYS=${LOOKBACK_DAYS:-1}
+      - COLLECT_DURATION_HOURS=${COLLECT_DURATION_HOURS:-0.05}
+      - SKIP_COLLECTION=${SKIP_COLLECTION:-0}
+      - IGNORE_DRIFT_ERRORS=${IGNORE_DRIFT_ERRORS:-0}
+    volumes:
+      - ./models:/app/models
+      - ./data/collected:/app/data/collected
+      - ./data/processed:/app/data/processed
+      - ../logs:/app/logs
+      - ~/.ssh/id_rsa:/root/.ssh/id_rsa:ro
+      - ~/.ssh/known_hosts:/root/.ssh/known_hosts:ro
+    networks:
+      - recommendation-net
+    profiles:
+      - retrain
+
+volumes:
+  grafana-storage:
+  
+networks:
+  recommendation-net:
+    driver: bridge
